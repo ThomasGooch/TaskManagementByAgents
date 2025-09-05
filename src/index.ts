@@ -6,7 +6,7 @@ import { authRoutes } from './routes/authRoutes';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8000;
 
 app.use(helmet());
 app.use(cors());

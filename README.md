@@ -1,28 +1,53 @@
-# Task Management API
+# Task Management Application
 
-A production-ready RESTful API for task management built with Node.js, Express, TypeScript, Prisma, and PostgreSQL. Features JWT authentication, comprehensive validation, and full CRUD operations.
+A full-stack task management application with a RESTful API backend and React frontend. Built with Node.js, Express, TypeScript, Prisma, PostgreSQL, React, and TailwindCSS.
 
 ## 🚀 Features
 
-### Core Functionality
-- **User Authentication** - JWT-based registration and login system
-- **Task Management** - Complete CRUD operations for tasks
-- **User Isolation** - Tasks are automatically scoped to authenticated users
-- **Flexible Queries** - Filter, sort, and paginate tasks
-- **Task Completion** - Toggle completion status with dedicated endpoint
+### Frontend Features
+- **Modern React UI** - Clean, responsive interface built with React 18 + TypeScript
+- **Authentication Flow** - Login and registration forms with validation
+- **Task Management** - Complete CRUD operations with intuitive UI
+- **Real-time Updates** - Optimistic updates with React Query
+- **Filtering & Sorting** - Filter by status, sort by date/title, search functionality
+- **Responsive Design** - Mobile-first design with TailwindCSS
+- **Form Validation** - Client-side validation matching backend schemas
+- **Error Handling** - User-friendly error messages and loading states
 
-### Technical Features
-- **TypeScript** - Full type safety throughout the application
+### Backend Features
+- **RESTful API** - Complete CRUD operations for tasks and authentication
+- **JWT Authentication** - Secure token-based authentication
+- **User Isolation** - Tasks are automatically scoped to authenticated users
 - **Input Validation** - Zod schemas for request validation with detailed error messages
-- **Database ORM** - Prisma with PostgreSQL for robust data management  
-- **Security** - Helmet middleware, CORS, JWT authentication, bcrypt password hashing
-- **Error Handling** - Centralized error handling with structured responses
-- **Testing** - Comprehensive unit and integration test suite (146 tests)
-- **Development Tools** - Hot reload, TypeScript compilation, database management
+- **Database ORM** - Prisma with PostgreSQL for robust data management
+- **Security** - Helmet middleware, CORS, bcrypt password hashing
+- **Testing** - Comprehensive unit and integration test suite
+- **TypeScript** - Full type safety throughout the application
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **React 18** with TypeScript
+- **Vite** - Fast build tool and dev server
+- **TailwindCSS** - Utility-first CSS framework
+- **React Query** - Server state management and caching
+- **React Hook Form** - Form handling with validation
+- **React Router** - Client-side routing with protected routes
+- **Axios** - HTTP client with interceptors
+
+### Backend  
+- **Node.js** with Express framework
+- **TypeScript** - Type-safe development
+- **Prisma ORM** - Database toolkit and query builder
+- **PostgreSQL** - Primary database
+- **Zod** - Schema validation library
+- **JWT** - JSON Web Token authentication
+- **Bcrypt** - Password hashing
+- **Jest** - Testing framework
 
 ## 📋 Prerequisites
 
-- Node.js 16+ 
+- Node.js 18+
 - PostgreSQL 12+
 - npm or yarn
 
@@ -33,6 +58,7 @@ A production-ready RESTful API for task management built with Node.js, Express, 
    git clone <repository-url>
    cd TaskManagementByAgents
    npm install
+   npm run client:install
    ```
 
 2. **Environment setup:**
@@ -45,7 +71,7 @@ A production-ready RESTful API for task management built with Node.js, Express, 
    DATABASE_URL="postgresql://user:password@localhost:5432/taskmanagement"
    JWT_SECRET="your-super-secret-jwt-key"
    JWT_EXPIRES_IN="7d"
-   PORT=3000
+   PORT=8000
    ```
 
 3. **Database setup:**
@@ -54,18 +80,32 @@ A production-ready RESTful API for task management built with Node.js, Express, 
    npm run db:generate   # Generate Prisma client  
    ```
 
-4. **Start development server:**
+4. **Start the application:**
    ```bash
-   npm run dev
+   # Start both backend and frontend servers
+   npm run dev:full
+   
+   # Or start individually:
+   npm run dev          # Backend only (port 8000)
+   npm run client:dev   # Frontend only (port 3000)
    ```
 
-The API will be available at `http://localhost:3000`
+The application will be available at:
+- **Frontend**: `http://localhost:3000` (React app)
+- **Backend API**: `http://localhost:8000` (Express server)
+
+## 🎯 Quick Start
+
+1. **Register a new account** at `http://localhost:3000/register`
+2. **Login** with your credentials  
+3. **Create tasks** using the dashboard interface
+4. **Manage your tasks** - mark complete, edit, delete, filter, and sort
 
 ## 📚 API Documentation
 
 ### Base URL
 ```
-http://localhost:3000
+http://localhost:8000
 ```
 
 ### Authentication Flow
@@ -104,15 +144,6 @@ http://localhost:3000
 ```http
 GET /health
 ```
-Returns API health status.
-
-**Response:**
-```json
-{
-  "status": "OK",
-  "timestamp": "2025-09-05T18:00:00.000Z"
-}
-```
 
 ### Authentication Endpoints
 
@@ -130,34 +161,10 @@ POST /api/auth/register
 }
 ```
 
-**Response (201):**
-```json
-{
-  "user": {
-    "id": "cm...",
-    "email": "user@example.com",
-    "name": "John Doe",
-    "createdAt": "2025-09-05T18:00:00.000Z",
-    "updatedAt": "2025-09-05T18:00:00.000Z"
-  },
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
-
 #### Login User
 ```http
 POST /api/auth/login
 ```
-
-**Request Body:**
-```json
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
-```
-
-**Response (200):** Same as registration response.
 
 ### Protected Task Endpoints
 
@@ -171,36 +178,7 @@ GET /api/tasks
 **Query Parameters:**
 - `completed` - Filter by completion status (`true`/`false`)
 - `sort` - Sort field (`createdAt`, `updatedAt`, `dueDate`, `title`)
-- `order` - Sort order (`asc`, `desc`) - defaults to `asc`
-
-**Examples:**
-```bash
-GET /api/tasks?completed=false&sort=dueDate&order=asc
-GET /api/tasks?completed=true
-```
-
-**Response (200):**
-```json
-[
-  {
-    "id": "cm...",
-    "title": "Complete project",
-    "description": "Finish the task management API",
-    "dueDate": "2025-12-31T23:59:59.000Z", 
-    "completed": false,
-    "userId": "cm...",
-    "createdAt": "2025-09-05T18:00:00.000Z",
-    "updatedAt": "2025-09-05T18:00:00.000Z"
-  }
-]
-```
-
-#### Get Single Task
-```http
-GET /api/tasks/:id
-```
-
-**Response (200):** Single task object (same structure as above)
+- `order` - Sort order (`asc`, `desc`)
 
 #### Create Task
 ```http
@@ -216,88 +194,27 @@ POST /api/tasks
 }
 ```
 
-**Response (201):** Created task object
-
 #### Update Task
 ```http
 PUT /api/tasks/:id
 ```
-
-**Request Body:**
-```json
-{
-  "title": "Updated task title",          // optional
-  "description": "Updated description",   // optional  
-  "dueDate": "2025-12-31T23:59:59.000Z", // optional
-  "completed": true                       // optional
-}
-```
-
-**Response (200):** Updated task object
 
 #### Toggle Task Completion
 ```http
 PATCH /api/tasks/:id/complete
 ```
 
-**Response (200):** Updated task object with toggled completion status
-
 #### Delete Task
 ```http
 DELETE /api/tasks/:id
 ```
 
-**Response (204):** No content
-
-### Error Responses
-
-The API returns structured error responses:
-
-#### Validation Error (400)
-```json
-{
-  "error": "Validation failed",
-  "details": [
-    {
-      "field": "title",
-      "message": "Title is required"
-    }
-  ]
-}
-```
-
-#### Authentication Error (401)
-```json
-{
-  "error": "Access token required"
-}
-```
-
-#### Not Found (404)  
-```json
-{
-  "error": "Task not found"
-}
-```
-
-#### Conflict (409)
-```json
-{
-  "error": "User already exists"
-}
-```
-
 ## 🧪 Testing
 
-The API includes a comprehensive test suite with 146 tests covering:
-
-- **Unit Tests** - Services, controllers, middleware
-- **Integration Tests** - Full HTTP request/response cycles
-- **Authentication Tests** - JWT token validation
-- **Validation Tests** - Input validation and error handling
+The application includes comprehensive testing:
 
 ```bash
-# Run all tests
+# Backend tests (unit + integration)
 npm test
 
 # Run tests in watch mode  
@@ -305,6 +222,9 @@ npm run test:watch
 
 # Generate coverage report
 npm run test:coverage
+
+# Frontend build test
+npm run client:build
 ```
 
 ## 🗄️ Database Schema
@@ -329,108 +249,166 @@ npm run test:coverage
 
 ## 🔧 Development Scripts
 
+### Full Stack
 ```bash
-# Development
-npm run dev          # Start development server with hot reload
-npm run build        # TypeScript compilation to dist/
-npm run start        # Start production server
+npm run dev:full        # Start both backend and frontend servers
+npm run build:full      # Build both backend and frontend for production
+```
 
-# Database  
-npm run db:migrate   # Run Prisma migrations
-npm run db:generate  # Generate Prisma client after schema changes
-npm run db:studio    # Open Prisma Studio database GUI
-npm run db:seed      # Seed database (if seed.ts exists)
+### Backend
+```bash
+npm run dev            # Start backend development server with hot reload
+npm run build          # TypeScript compilation to dist/
+npm run start          # Start production backend server
+```
 
-# Testing
-npm test             # Run Jest test suite  
-npm run test:watch   # Run tests in watch mode
-npm run test:coverage # Generate coverage report
+### Frontend
+```bash
+npm run client:dev     # Start React development server
+npm run client:build   # Build React app for production
+```
+
+### Database  
+```bash
+npm run db:migrate     # Run Prisma migrations
+npm run db:generate    # Generate Prisma client after schema changes
+npm run db:studio      # Open Prisma Studio database GUI
+npm run db:seed        # Seed database (if seed.ts exists)
+```
+
+### Testing
+```bash
+npm test               # Run backend test suite  
+npm run test:watch     # Run tests in watch mode
+npm run test:coverage  # Generate coverage report
 ```
 
 ## 🏗️ Architecture
 
-### Layered Architecture
+### Full Stack Architecture
 ```
-┌─────────────────┐
-│     Routes      │ ← HTTP endpoints, route definitions
-├─────────────────┤  
-│   Controllers   │ ← Request/response handling, validation
-├─────────────────┤
-│    Services     │ ← Business logic, database operations  
-├─────────────────┤
-│   Database      │ ← Prisma ORM, PostgreSQL
-└─────────────────┘
+┌─────────────────────────────────────────┐
+│              Frontend (React)            │
+│  ┌─────────────┐ ┌─────────────────────┐ │
+│  │    Pages    │ │     Components      │ │
+│  ├─────────────┤ ├─────────────────────┤ │
+│  │   Hooks     │ │      Services       │ │
+│  └─────────────┘ └─────────────────────┘ │
+└─────────────────┬───────────────────────┘
+                  │ HTTP/API Calls
+┌─────────────────▼───────────────────────┐
+│              Backend (Express)           │
+│  ┌─────────────┐ ┌─────────────────────┐ │
+│  │   Routes    │ │    Controllers      │ │
+│  ├─────────────┤ ├─────────────────────┤ │
+│  │  Services   │ │     Middleware      │ │
+│  └─────────────┘ └─────────────────────┘ │
+└─────────────────┬───────────────────────┘
+                  │ Prisma ORM
+┌─────────────────▼───────────────────────┐
+│              Database (PostgreSQL)       │
+└─────────────────────────────────────────┘
 ```
 
-### Key Components
+### Frontend Structure
+```
+client/
+├── src/
+│   ├── components/       # Reusable UI components
+│   │   ├── auth/        # Authentication components
+│   │   └── tasks/       # Task-related components
+│   ├── contexts/        # React contexts (auth, etc.)
+│   ├── hooks/           # Custom React hooks
+│   ├── pages/           # Page components
+│   ├── services/        # API client and services
+│   ├── types/           # TypeScript type definitions
+│   └── utils/           # Utility functions
+└── public/              # Static assets
+```
 
-- **Routes** (`src/routes/`) - Express route definitions
-- **Controllers** (`src/controllers/`) - HTTP request handlers
-- **Services** (`src/services/`) - Business logic and data access
-- **Middleware** (`src/middleware/`) - Authentication, validation, error handling
-- **Types** (`src/types/`) - Zod schemas and TypeScript types
+### Backend Structure
+```
+src/
+├── controllers/         # HTTP request handlers
+├── middleware/         # Express middleware
+├── routes/             # Route definitions
+├── services/           # Business logic
+├── types/              # Zod schemas and TypeScript types
+└── __tests__/          # Test files
+```
 
-### Security Features
+## 🔒 Security Features
 
-- **Password Hashing** - Bcrypt with 10 salt rounds
-- **JWT Authentication** - Configurable expiration (default: 7 days)  
+- **Password Security** - Bcrypt hashing with 10 salt rounds
+- **JWT Authentication** - Configurable token expiration
 - **Input Validation** - Zod schemas prevent malformed data
 - **CORS Protection** - Configurable cross-origin requests
-- **Security Headers** - Helmet middleware for security headers
-- **User Isolation** - Tasks automatically scoped to authenticated users
+- **Security Headers** - Helmet middleware
+- **User Isolation** - Tasks scoped to authenticated users
+- **XSS Protection** - Content Security Policy headers
+- **SQL Injection Prevention** - Prisma ORM parameterized queries
 
 ## 🚀 Production Deployment
 
-1. **Build the application:**
-   ```bash
-   npm run build
-   ```
+### Build for Production
+```bash
+npm run build:full      # Build both frontend and backend
+```
 
-2. **Set production environment variables:**
-   ```bash
-   NODE_ENV=production
-   DATABASE_URL="your-production-database-url"
-   JWT_SECRET="your-production-jwt-secret"
-   ```
+### Environment Variables
+Set these for production:
+```bash
+NODE_ENV=production
+DATABASE_URL="your-production-database-url"
+JWT_SECRET="your-production-jwt-secret"
+PORT=8000
+```
 
-3. **Run database migrations:**
-   ```bash  
-   npm run db:migrate
-   ```
+### Deployment Options
 
-4. **Start the production server:**
-   ```bash
-   npm start
-   ```
+1. **Traditional Server** - Deploy built files to any Node.js hosting
+2. **Container** - Use provided Dockerfile for containerized deployment  
+3. **Serverless** - Deploy API as serverless functions
+4. **Static Frontend** - Deploy React build to CDN (Vercel, Netlify)
+
+## 📱 UI Features
+
+### Dashboard
+- Task statistics (total, pending, completed)
+- Quick task creation form
+- Filter and sort controls
+- Responsive grid layout
+
+### Task Management
+- Inline editing with forms
+- Due date picker with datetime support
+- Completion toggle with visual feedback
+- Delete confirmation dialogs
+- Overdue task highlighting
+
+### Authentication
+- Clean login/register forms
+- Client-side and server-side validation
+- Automatic token management
+- Protected route handling
 
 ## 🔍 Example Usage
 
-Here's a complete workflow example:
+Complete workflow example:
 
 ```bash
-# 1. Register a user
-curl -X POST http://localhost:3000/api/auth/register \
+# 1. Start the application
+npm run dev:full
+
+# 2. Open browser to http://localhost:3000
+# 3. Register a new account
+# 4. Create your first task
+# 5. Manage tasks through the UI
+
+# Or use the API directly:
+curl -X POST http://localhost:8000/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"password123","name":"Test User"}'
-
-# 2. Login and get token  
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123"}'
-
-# 3. Create a task (use token from step 2)
-curl -X POST http://localhost:3000/api/tasks \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Learn API","description":"Study the task management API","dueDate":"2025-12-31T23:59:59.000Z"}'
-
-# 4. Get all tasks
-curl -X GET http://localhost:3000/api/tasks \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
-
-# 5. Mark task as complete  
-curl -X PATCH http://localhost:3000/api/tasks/TASK_ID/complete \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
 ```
 
 ## 📄 License
@@ -442,10 +420,11 @@ MIT License - see LICENSE file for details.
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
 3. Run tests (`npm test`)  
-4. Commit your changes (`git commit -m 'Add amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+4. Test the full stack (`npm run dev:full`)
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
 
 ---
 
-**Built with ❤️ using Node.js, TypeScript, Express, Prisma, and PostgreSQL**
+**Built with ❤️ using Node.js, TypeScript, Express, Prisma, PostgreSQL, React, and TailwindCSS**

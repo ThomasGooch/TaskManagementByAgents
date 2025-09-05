@@ -5,9 +5,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Essential Commands
 
 **Development:**
-- `npm run dev` - Start development server with hot reload using tsx
+- `npm run dev` - Start backend development server with hot reload using tsx  
 - `npm run build` - TypeScript compilation to dist/
 - `npm run start` - Run production build
+
+**Frontend Development:**
+- `npm run client:install` - Install frontend dependencies
+- `npm run client:dev` - Start React frontend development server (port 3000)
+- `npm run client:build` - Build React frontend for production
+- `npm run dev:full` - Start both backend (port 8000) and frontend (port 3000) servers
+- `npm run build:full` - Build both backend and frontend for production
 
 **Database:**
 - `npm run db:migrate` - Run Prisma migrations (creates tables)
@@ -22,9 +29,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-This is a RESTful Task Management API built with a layered architecture:
+This is a full-stack Task Management application with a RESTful API backend and React frontend:
 
-**Core Stack:** Node.js + Express + TypeScript + Prisma + PostgreSQL + Zod
+**Backend Stack:** Node.js + Express + TypeScript + Prisma + PostgreSQL + Zod
+**Frontend Stack:** React + TypeScript + Vite + TailwindCSS + React Query + React Hook Form
 
 **Request Flow:**
 1. **Routes** (`src/routes/`) - Define HTTP endpoints and map to controllers
@@ -91,4 +99,8 @@ Before running the application:
 4. All task operations are automatically scoped to the authenticated user
 - add to memory
 - Add to memory
+- Add to memory
+- Add to Memory
+- Add to memory
+- add to memory
 - Add to memory

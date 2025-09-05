@@ -13,7 +13,12 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:seed": "tsx src/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "client:install": "cd client && npm install",
+    "client:dev": "cd client && npm run dev",
+    "client:build": "cd client && npm run build",
+    "dev:full": "concurrently \"npm run dev\" \"npm run client:dev\"",
+    "build:full": "npm run build && npm run client:build"
   },
   "keywords": [
     "api",
@@ -41,6 +46,7 @@
     "@types/jsonwebtoken": "^9.0.2",
     "@types/node": "^20.5.1",
     "@types/supertest": "^2.0.12",
+    "concurrently": "^8.2.2",
     "jest": "^29.6.2",
     "prisma": "^5.3.1",
     "supertest": "^6.3.3",
